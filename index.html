@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spaceship Runner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Three.js canvas injected by main.js -->
+  <div id="game-container">
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+      <div id="hud-top">
+        <div id="hud-left">
+          <div class="hud-label">SCORE</div>
+          <div id="score-display">0</div>
+          <div class="hud-label" style="margin-top:8px">DISTANCE</div>
+          <div id="distance-display">0.000 ly</div>
+        </div>
+        <div id="hud-center">
+          <div id="multiplier-display" class="hidden">×<span id="mult-value">1</span></div>
+          <div id="shield-indicator" class="hidden">🛡 SHIELD</div>
+        </div>
+        <div id="hud-right">
+          <div class="hud-label">SPEED</div>
+          <div id="speed-bar-wrap">
+            <div id="speed-bar"></div>
+          </div>
+          <div id="speed-value">0.30</div>
+          <div class="hud-label" style="margin-top:6px">MULT</div>
+          <div id="mult-hud">×1</div>
+        </div>
+      </div>
+      <div id="hud-bottom">
+        <span class="life-icon" id="life-1">🚀</span>
+        <span class="life-icon" id="life-2">🚀</span>
+        <span class="life-icon" id="life-3">🚀</span>
+      </div>
+      <div id="fps-counter" class="hidden">FPS: 0</div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+      <div id="start-content">
+        <pre id="ascii-ship">
+    /\
+   /  \
+  / /\ \
+ / /  \ \
+/_/ __ \_\
+  |_||_|
+        </pre>
+        <h1 id="game-title">SPACESHIP<br/><span>RUNNER</span></h1>
+        <div id="best-score-display">BEST: <span id="best-score">0</span></div>
+        <div id="press-space">PRESS SPACE TO LAUNCH</div>
+        <div id="start-controls-hint">↑↓←→ or WASD to move &nbsp;|&nbsp; F3 debug</div>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="hidden">
+      <div class="overlay-box">
+        <h2>PAUSED</h2>
+        <button class="menu-btn" id="resume-btn">RESUME</button>
+        <button class="menu-btn" id="restart-btn-pause">RESTART</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="hidden">
+      <div class="overlay-box" id="gameover-box">
+        <h2 id="gameover-title">GAME OVER</h2>
+        <div class="score-breakdown">
+          <div class="breakdown-row"><span>SCORE</span><span id="go-score">0</span></div>
+          <div class="breakdown-row"><span>DISTANCE</span><span id="go-distance">0 ly</span></div>
+          <div class="breakdown-row"><span>MAX SPEED</span><span id="go-speed">0.30</span></div>
+          <div class="breakdown-row highlight"><span>BEST SCORE</span><span id="go-best">0</span></div>
+        </div>
+        <button class="menu-btn primary" id="restart-btn">PLAY AGAIN</button>
+        <button class="menu-btn" id="share-btn">SHARE SCORE</button>
+      </div>
+    </div>
+
+    <!-- Mute Button -->
+    <button id="mute-btn" title="Toggle Sound">🔊</button>
+
+    <!-- Mobile D-Pad -->
+    <div id="dpad" class="hidden">
+      <button class="dpad-btn" id="dpad-up">▲</button>
+      <div class="dpad-row">
+        <button class="dpad-btn" id="dpad-left">◀</button>
+        <button class="dpad-btn" id="dpad-right">▶</button>
+      </div>
+      <button class="dpad-btn" id="dpad-down">▼</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
